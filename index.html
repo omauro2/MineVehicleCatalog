@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -623,7 +622,9 @@
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Lightbox */
+    /* ============================
+       LIGHTBOX COM NAVEGAÇÃO
+    ============================ */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -631,7 +632,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 80px;
       z-index: 999;
       cursor: zoom-out;
       animation: fadeIn 0.2s ease;
@@ -646,18 +647,116 @@
       to { opacity: 1; }
     }
 
+    .lightbox-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 100%;
+      max-height: 100%;
+      cursor: default;
+    }
+
     .lightbox img {
-      max-width: 92vw;
-      max-height: 88vh;
+      max-width: 84vw;
+      max-height: 82vh;
       object-fit: contain;
       border: 2px solid #fff;
       border-radius: 3px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.18s ease, transform 0.22s ease;
       animation: zoomIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .lightbox img.switching {
+      opacity: 0.25;
+      transform: scale(0.98);
     }
 
     @keyframes zoomIn {
       from { opacity: 0; transform: scale(0.94); }
       to { opacity: 1; transform: scale(1); }
+    }
+
+    .lightbox-caption {
+      color: #e6e2da;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 14px;
+      border-radius: 99px;
+      user-select: none;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 20, 20, 0.72);
+      color: #fff;
+      font-size: 2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1001;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      user-select: none;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .lightbox-nav:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+
+    .lightbox-nav.prev {
+      left: 20px;
+    }
+
+    .lightbox-nav.next {
+      right: 20px;
+    }
+
+    .lightbox-nav.hidden {
+      display: none;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 20, 20, 0.72);
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1001;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     /* Responsivo */
@@ -697,6 +796,24 @@
       .nav-btn {
         padding: 9px 12px;
         font-size: 0.7rem;
+      }
+      .lightbox {
+        padding: 20px 14px;
+      }
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 76vh;
+      }
+      .lightbox-nav {
+        width: 42px;
+        height: 42px;
+        font-size: 1.6rem;
+      }
+      .lightbox-nav.prev {
+        left: 10px;
+      }
+      .lightbox-nav.next {
+        right: 10px;
       }
     }
   </style>
@@ -778,9 +895,17 @@
     </main>
   </div>
 
-  <!-- Modal para ampliar foto -->
+  <!-- Modal para ampliar foto com navegação -->
   <div class="lightbox" id="lightbox">
-    <img id="lightbox-img" src="" alt="Foto ampliada" />
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">×</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Foto anterior">‹</button>
+
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Foto ampliada" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Próxima foto">›</button>
   </div>
 
   <script>
@@ -1181,18 +1306,19 @@
       },
       {
         categoria: "Barcos",
-        nome: "Old Boat",
+        nome: "Barco a Vapor",
         preco: "$ —",
         descricao: "Embarcação clássica para navegação tranquila nas águas do servidor.",
         specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Motor", value: "Motor a vapor, movido por carvão" },
           { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "—" },
-          { label: "Estado", value: "—" }
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
         ],
         fotos: [
-          { src: "screenshots/OldBoat-1.png", legenda: "Foto 1" },
-          { src: "screenshots/OldBoat-2.png", legenda: "Foto 2" }
+          { src: "screenshots/Barco_a_Vapor-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Barco_a_Vapor-2.png", legenda: "Foto 2" },
+          { src: "screenshots/Barco_a_Vapor-3.png", legenda: "Foto 3" }
         ]
       },
 
@@ -1308,9 +1434,11 @@
     });
 
     // ==========================================================
-    // LÓGICA DA REVISTA + SUMÁRIO POR CATEGORIA
+    // LÓGICA DA REVISTA + SUMÁRIO POR CATEGORIA + LIGHTBOX
     // ==========================================================
     let currentIndex = 0;
+    let currentFotos = [];
+    let currentPhotoIndex = 0;
 
     const sidebar = document.getElementById("sidebar");
     const sidebarBackdrop = document.getElementById("sidebar-backdrop");
@@ -1333,8 +1461,14 @@
     const progressFill = document.getElementById("progress-fill");
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
+
     const lightbox = document.getElementById("lightbox");
+    const lightboxStage = document.getElementById("lightbox-stage");
     const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
+    const lightboxClose = document.getElementById("lightbox-close");
 
     function padNum(n) {
       return String(n).padStart(2, "0");
@@ -1350,11 +1484,46 @@
       sidebarBackdrop.classList.remove("open");
     }
 
+    function updateLightboxContent() {
+      if (!currentFotos.length) return;
+      const foto = currentFotos[currentPhotoIndex];
+      const carro = carros[currentIndex];
+      const legenda = foto.legenda || `Foto ${currentPhotoIndex + 1}`;
+
+      lightboxImg.src = foto.src;
+      lightboxImg.alt = `${carro.nome} - ${legenda}`;
+      lightboxCaption.textContent = `${carro.nome} • ${legenda} (${currentPhotoIndex + 1} / ${currentFotos.length})`;
+
+      const hideArrows = currentFotos.length <= 1;
+      lightboxPrev.classList.toggle("hidden", hideArrows);
+      lightboxNext.classList.toggle("hidden", hideArrows);
+    }
+
+    function openLightbox(fotos, startIndex) {
+      currentFotos = fotos;
+      currentPhotoIndex = startIndex;
+      updateLightboxContent();
+      lightbox.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    function stepLightbox(delta) {
+      if (currentFotos.length <= 1) return;
+      lightboxImg.classList.add("switching");
+      setTimeout(() => {
+        currentPhotoIndex = (currentPhotoIndex + delta + currentFotos.length) % currentFotos.length;
+        updateLightboxContent();
+        lightboxImg.classList.remove("switching");
+      }, 120);
+    }
+
     function renderSidebar(filterText = "") {
       const term = filterText.trim().toLowerCase();
       tocList.innerHTML = "";
 
-      // Agrupa por categoria preservando o índice real da página
       const grupos = new Map();
       carros.forEach((carro, idx) => {
         if (
@@ -1463,10 +1632,7 @@
 
         slot.appendChild(img);
         slot.appendChild(badge);
-        slot.addEventListener("click", () => {
-          lightboxImg.src = foto.src;
-          lightbox.classList.add("open");
-        });
+        slot.addEventListener("click", () => openLightbox(fotos, i));
 
         gallery.appendChild(slot);
       });
@@ -1508,18 +1674,35 @@
     menuToggle.addEventListener("click", openSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
 
+    // Eventos do lightbox
+    lightboxPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(-1);
+    });
+    lightboxNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(1);
+    });
+    lightboxClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    lightboxStage.addEventListener("click", (e) => e.stopPropagation());
+    lightbox.addEventListener("click", closeLightbox);
+
+    // Teclado
     document.addEventListener("keydown", (e) => {
       if (document.activeElement === searchInput) return;
 
       if (lightbox.classList.contains("open")) {
-        if (e.key === "Escape") lightbox.classList.remove("open");
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
         return;
       }
       if (e.key === "ArrowLeft") goToPage(currentIndex - 1);
       if (e.key === "ArrowRight") goToPage(currentIndex + 1);
     });
-
-    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
     renderSidebar();
     renderPage(currentIndex);

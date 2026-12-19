@@ -914,6 +914,7 @@
     // ==========================================================
     const ORDEM_CATEGORIAS = [
       "Carros",
+      "SUV / Carros grandes",
       "Veículos Regulares",
       "Motos",
       "Esportivos",
@@ -926,6 +927,23 @@
     // ==========================================================
     const carrosBrutos = [
       // --- CARROS ---
+      {
+        categoria: "Carros",
+        nome: "Carro Simples",
+        preco: "$ 35.000",
+        descricao: "Veículo 4 lugares, comum para o dia a dia no servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Regular-car-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Regular-car-2.png", legenda: "Foto 2" },
+          { src: "screenshots/Regular-car-3.png", legenda: "Foto 3" }
+        ]
+      },
       {
         categoria: "Carros",
         nome: "Black Car",
@@ -942,23 +960,6 @@
           { src: "screenshots/BlackCar-2.png", legenda: "Foto 2" },
           { src: "screenshots/BlackCar-3.png", legenda: "Foto 3" },
           { src: "screenshots/BlackCar-4.png", legenda: "Foto 4" }
-        ]
-      },
-      {
-        categoria: "Carros",
-        nome: "BMW",
-        preco: "$ 240.000",
-        descricao: "Sedã alemão de luxo com desempenho de sobra nas estradas do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Branco" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/BMW-1.png", legenda: "Foto 1" },
-          { src: "screenshots/BMW-2.png", legenda: "Foto 2" },
-          { src: "screenshots/BMW-3.png", legenda: "Foto 3" }
         ]
       },
       {
@@ -997,39 +998,6 @@
       },
       {
         categoria: "Carros",
-        nome: "Hat Rod",
-        preco: "$ 110.000",
-        descricao: "Hot rod customizado com estilo retrô e potência elevada.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/HatRod-1.png", legenda: "Foto 1" },
-          { src: "screenshots/HatRod-2.png", legenda: "Foto 2" },
-          { src: "screenshots/HatRod-3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Carros",
-        nome: "Jeep",
-        preco: "$ 35.000",
-        descricao: "Veículo off-road para terrenos difíceis e trilhas do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/jeep-1.png", legenda: "Foto 1" },
-          { src: "screenshots/jeep-2.png", legenda: "Foto 2" }
-        ]
-      },
-      {
-        categoria: "Carros",
         nome: "Kombi",
         preco: "$ 20.000",
         descricao: "Van clássica ideal para viagens em grupo pelo mapa do servidor.",
@@ -1043,22 +1011,6 @@
           { src: "screenshots/Kombi1.png", legenda: "Foto 1" },
           { src: "screenshots/Kombi2.png", legenda: "Foto 2" },
           { src: "screenshots/Kombi3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Carros",
-        nome: "Naverick",
-        preco: "$ 160.000",
-        descricao: "Veículo customizado para aventuras pelo servidor.",
-        specs: [
-          { label: "Motor", value: "Motor V8" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Naverick-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Naverick-2.png", legenda: "Foto 2" }
         ]
       },
       {
@@ -1096,8 +1048,26 @@
           { src: "screenshots/PeruaFamilia3.png", legenda: "Foto 3" }
         ]
       },
+
+      // --- SUV / CARROS GRANDES ---
       {
-        categoria: "Carros",
+        categoria: "SUV / Carros grandes",
+        nome: "Jeep",
+        preco: "$ 35.000",
+        descricao: "Veículo off-road para terrenos difíceis e trilhas do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/jeep-1.png", legenda: "Foto 1" },
+          { src: "screenshots/jeep-2.png", legenda: "Foto 2" }
+        ]
+      },
+      {
+        categoria: "SUV / Carros grandes",
         nome: "Range Rover",
         preco: "$ 90.000",
         descricao: "SUV de luxo com capacidade off-road e conforto premium.",
@@ -1113,8 +1083,8 @@
         ]
       },
       {
-        categoria: "Carros",
-        nome: "SW4 Bandido",
+        categoria: "SUV / Carros grandes",
+        nome: "SW4",
         preco: "$ 60.000",
         descricao: "SUV robusto preparado para qualquer terreno do servidor.",
         specs: [
@@ -1163,23 +1133,6 @@
         fotos: [
           { src: "screenshots/Reboque-1.png", legenda: "Foto 1" },
           { src: "screenshots/Reboque-2.png", legenda: "Foto 2" }
-        ]
-      },
-      {
-        categoria: "Veículos Regulares",
-        nome: "Carro Simples",
-        preco: "$ 35.000",
-        descricao: "Veículo 4 lugares, comum para o dia a dia no servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Regular-car-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Regular-car-2.png", legenda: "Foto 2" },
-          { src: "screenshots/Regular-car-3.png", legenda: "Foto 3" }
         ]
       },
       {
@@ -1270,6 +1223,23 @@
       },
       {
         categoria: "Esportivos",
+        nome: "BMW",
+        preco: "$ 240.000",
+        descricao: "Sedã alemão de luxo com desempenho de sobra nas estradas do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Branco" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/BMW-1.png", legenda: "Foto 1" },
+          { src: "screenshots/BMW-2.png", legenda: "Foto 2" },
+          { src: "screenshots/BMW-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
         nome: "DeLorean DMC-12",
         preco: "$ 230.000",
         descricao: "A lendária máquina do tempo de De Volta para o Futuro! Carroceria em aço escovado, portas asa de gaivota e capacitor de fluxo pronto para atingir 88 milhas por hora no servidor.",
@@ -1301,6 +1271,23 @@
           { src: "screenshots/FerrariF40-1.png", legenda: "Foto 1" },
           { src: "screenshots/FerrariF40-2.png", legenda: "Foto 2" },
           { src: "screenshots/FerrariF40-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Hat Rod",
+        preco: "$ 110.000",
+        descricao: "Hot rod customizado com estilo retrô e potência elevada.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/HatRod-1.png", legenda: "Foto 1" },
+          { src: "screenshots/HatRod-2.png", legenda: "Foto 2" },
+          { src: "screenshots/HatRod-3.png", legenda: "Foto 3" }
         ]
       },
       {
@@ -1353,6 +1340,22 @@
           { src: "screenshots/Mustang-2.png", legenda: "Foto 2" },
           { src: "screenshots/Mustang-3.png", legenda: "Foto 3" },
           { src: "screenshots/Mustang-4.png", legenda: "Foto 4" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Naverick",
+        preco: "$ 160.000",
+        descricao: "Veículo customizado para aventuras pelo servidor.",
+        specs: [
+          { label: "Motor", value: "Motor V8" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Naverick-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Naverick-2.png", legenda: "Foto 2" }
         ]
       },
       {

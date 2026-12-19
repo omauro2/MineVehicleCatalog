@@ -51,6 +51,7 @@
     .sidebar {
       width: var(--sidebar-w);
       height: 100vh;
+      height: 100dvh;
       position: fixed;
       top: 0;
       left: 0;
@@ -107,7 +108,7 @@
       padding: 9px 12px;
       border-radius: 4px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -124,6 +125,7 @@
     .toc-list {
       list-style: none;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 8px 10px 24px;
       flex: 1;
       display: flex;
@@ -182,12 +184,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 4px;
       cursor: pointer;
       text-align: left;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       font-weight: 500;
       position: relative;
       transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -262,6 +264,7 @@
       flex: 1;
       margin-left: var(--sidebar-w);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -280,12 +283,14 @@
       font-size: 0.82rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      gap: 10px;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .menu-toggle {
@@ -293,7 +298,7 @@
       background: var(--sidebar-bg);
       color: #f4f1eb;
       border: 1px solid var(--sidebar-border);
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 4px;
       font-family: inherit;
       font-size: 0.76rem;
@@ -308,6 +313,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand span {
@@ -332,6 +338,7 @@
       min-height: 620px;
       position: relative;
       transform-origin: left center;
+      touch-action: pan-y;
       transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -357,6 +364,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
+      gap: 10px;
     }
 
     .page-header .issue {
@@ -489,6 +497,7 @@
       line-height: 1.05;
       letter-spacing: -0.02em;
       color: var(--ink);
+      word-break: break-word;
     }
 
     .price-box {
@@ -560,6 +569,7 @@
       padding: 14px 32px;
       border-top: 1px solid var(--border);
       background: var(--paper-alt);
+      gap: 12px;
     }
 
     .nav-btn {
@@ -574,6 +584,7 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 3px;
+      white-space: nowrap;
       transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -635,6 +646,7 @@
       padding: 24px 80px;
       z-index: 999;
       cursor: zoom-out;
+      touch-action: pan-y;
       animation: fadeIn 0.2s ease;
     }
 
@@ -689,6 +701,7 @@
       padding: 5px 14px;
       border-radius: 99px;
       user-select: none;
+      text-align: center;
     }
 
     .lightbox-nav {
@@ -759,9 +772,10 @@
       border-color: var(--accent);
     }
 
-    /* Responsivo */
+    /* Responsivo — Tablets e celular */
     @media (max-width: 1024px) {
       .sidebar {
+        width: min(86vw, 300px);
         transform: translateX(-100%);
       }
       .sidebar.open {
@@ -769,7 +783,8 @@
       }
       .workspace {
         margin-left: 0;
-        padding: 18px 16px;
+        padding: 16px 14px 24px;
+        justify-content: flex-start;
       }
       .menu-toggle {
         display: inline-flex;
@@ -779,41 +794,143 @@
     }
 
     @media (max-width: 780px) {
-      .page-body {
-        grid-template-columns: 1fr;
-        padding: 20px;
+      .workspace {
+        padding: 12px 10px 24px;
       }
-      .page-header,
-      .page-footer {
-        padding: 14px 20px;
+      .topbar {
+        margin-bottom: 10px;
       }
-      .car-name {
-        font-size: 2rem;
+      .topbar-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
       }
-      .page-progress {
-        min-width: 110px;
+      .brand {
+        font-size: 0.78rem;
+        gap: 6px;
       }
-      .nav-btn {
-        padding: 9px 12px;
+      .brand span {
+        font-size: 0.58rem;
+        padding: 2px 6px;
+        letter-spacing: 0.08em;
+      }
+      .menu-toggle {
+        padding: 7px 10px;
         font-size: 0.7rem;
       }
+      .magazine-page {
+        min-height: auto;
+        border-radius: 6px;
+      }
+      .page-header {
+        padding: 11px 14px;
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+      }
+      .page-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 14px;
+      }
+      .gallery {
+        gap: 7px;
+      }
+      .photo-badge {
+        font-size: 0.56rem;
+        padding: 2px 6px;
+        bottom: 5px;
+        left: 5px;
+      }
+      .editorial {
+        gap: 12px;
+      }
+      .car-name {
+        font-size: 1.85rem;
+      }
+      .price-box {
+        padding: 8px 13px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .price-value {
+        font-size: 1.15rem;
+      }
+      .description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        text-align: left;
+      }
+      .specs {
+        gap: 10px 12px;
+        padding-top: 12px;
+      }
+      .spec-value {
+        font-size: 0.82rem;
+      }
+      .page-footer {
+        padding: 12px 12px;
+        gap: 8px;
+      }
+      .page-progress {
+        flex: 1;
+        min-width: 0;
+        gap: 5px;
+      }
+      .progress-text {
+        font-size: 0.68rem;
+      }
+      .nav-btn {
+        padding: 9px 11px;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+      }
       .lightbox {
-        padding: 20px 14px;
+        padding: 58px 12px 84px;
       }
       .lightbox img {
-        max-width: 92vw;
-        max-height: 76vh;
+        max-width: 94vw;
+        max-height: 68vh;
+      }
+      .lightbox-caption {
+        font-size: 0.7rem;
+        padding: 4px 12px;
       }
       .lightbox-nav {
-        width: 42px;
-        height: 42px;
-        font-size: 1.6rem;
+        top: auto;
+        bottom: 20px;
+        transform: none;
+        width: 48px;
+        height: 48px;
+        font-size: 1.7rem;
+      }
+      .lightbox-nav:hover {
+        transform: scale(1.05);
+      }
+      .lightbox-nav:active {
+        transform: scale(0.96);
       }
       .lightbox-nav.prev {
-        left: 10px;
+        left: calc(50% - 62px);
       }
       .lightbox-nav.next {
-        right: 10px;
+        right: calc(50% - 62px);
+      }
+      .lightbox-close {
+        top: 14px;
+        right: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .car-name {
+        font-size: 1.6rem;
+      }
+      .brand span {
+        display: none;
+      }
+      .page-header {
+        flex-wrap: wrap;
+        gap: 4px;
       }
     }
   </style>
@@ -853,7 +970,6 @@
           T-CAR`s <span>CATÁLOGO OFICIAL</span>
         </div>
       </div>
-      <div id="top-counter">1 de 30</div>
     </div>
 
     <main class="magazine-page" id="magazine">
@@ -1457,7 +1573,7 @@
     });
 
     // ==========================================================
-    // LÓGICA DA REVISTA + SUMÁRIO POR CATEGORIA + LIGHTBOX
+    // LÓGICA DA REVISTA + SUMÁRIO POR CATEGORIA + LIGHTBOX + SWIPE
     // ==========================================================
     let currentIndex = 0;
     let currentFotos = [];
@@ -1479,7 +1595,6 @@
     const carDescription = document.getElementById("car-description");
     const carSpecs = document.getElementById("car-specs");
     const pageNumberLabel = document.getElementById("page-number-label");
-    const topCounter = document.getElementById("top-counter");
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
     const prevBtn = document.getElementById("prev-btn");
@@ -1541,6 +1656,43 @@
         updateLightboxContent();
         lightboxImg.classList.remove("switching");
       }, 120);
+    }
+
+    function attachSwipe(element, { onSwipeLeft, onSwipeRight, shouldHandle = () => true, threshold = 45 }) {
+      let startX = 0;
+      let startY = 0;
+      let isTracking = false;
+
+      element.addEventListener("touchstart", (e) => {
+        if (!shouldHandle() || e.touches.length !== 1) {
+          isTracking = false;
+          return;
+        }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isTracking = true;
+      }, { passive: true });
+
+      element.addEventListener("touchend", (e) => {
+        if (!isTracking || e.changedTouches.length !== 1) return;
+        isTracking = false;
+
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+
+        // Ignora gestos verticais (rolagem) ou muito curtos
+        if (Math.abs(dx) < threshold || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+
+        if (dx < 0) {
+          onSwipeLeft();
+        } else {
+          onSwipeRight();
+        }
+      }, { passive: true });
+
+      element.addEventListener("touchcancel", () => {
+        isTracking = false;
+      }, { passive: true });
     }
 
     function renderSidebar(filterText = "") {
@@ -1623,7 +1775,6 @@
       const num = padNum(index + 1);
 
       pageNumberLabel.textContent = `PÁGINA ${num}`;
-      topCounter.textContent = `Página ${index + 1} de ${total}`;
       progressText.textContent = `${num} / ${padNum(total)}`;
       progressFill.style.width = `${((index + 1) / total) * 100}%`;
 
@@ -1686,6 +1837,9 @@
         currentIndex = newIndex;
         renderPage(currentIndex);
         magazine.classList.remove(animClass);
+        if (window.innerWidth <= 1024) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       }, 200);
     }
 
@@ -1696,6 +1850,19 @@
 
     menuToggle.addEventListener("click", openSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    // Gestos de deslizar o dedo (swipe)
+    attachSwipe(magazine, {
+      onSwipeLeft: () => goToPage(currentIndex + 1),
+      onSwipeRight: () => goToPage(currentIndex - 1),
+      shouldHandle: () => !lightbox.classList.contains("open") && !sidebar.classList.contains("open")
+    });
+
+    attachSwipe(lightbox, {
+      onSwipeLeft: () => stepLightbox(1),
+      onSwipeRight: () => stepLightbox(-1),
+      shouldHandle: () => lightbox.classList.contains("open")
+    });
 
     // Eventos do lightbox
     lightboxPrev.addEventListener("click", (e) => {

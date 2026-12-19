@@ -913,143 +913,18 @@
     // ORDEM DAS CATEGORIAS NO SUMÁRIO E NAS PÁGINAS
     // ==========================================================
     const ORDEM_CATEGORIAS = [
-      "Esportivos",
       "Carros",
+      "Veículos Regulares",
       "Motos",
+      "Esportivos",
       "Barcos",
-      "Veículos Aéreos",
-      "Veículos Regulares"
+      "Veículos Aéreos"
     ];
 
     // ==========================================================
     // SEUS VEÍCULOS (1 objeto = 1 página da revista)
     // ==========================================================
     const carrosBrutos = [
-      // --- ESPORTIVOS ---
-      {
-        categoria: "Esportivos",
-        nome: "Ae86",
-        preco: "$ 200.000",
-        descricao: "Clássico japonês de tração traseira, lendário nas pistas de drift do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Cinza" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Ae86-1.png", legenda: "Foto 1" },
-          { src: "screenshots/ae86-2.png", legenda: "Foto 2" },
-          { src: "screenshots/Ae86-3.png", legenda: "Foto 3" },
-          { src: "screenshots/ae86-4.png", legenda: "Foto 4" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "DeLorean DMC-12",
-        preco: "$ 230.000",
-        descricao: "A lendária máquina do tempo de De Volta para o Futuro! Carroceria em aço escovado, portas asa de gaivota e capacitor de fluxo pronto para atingir 88 milhas por hora no servidor.",
-        specs: [
-          { label: "Motor", value: "V6 + Capacitor de Fluxo" },
-          { label: "Vel. Máx", value: "142 km/h (88 mph)" },
-          { label: "Cor", value: "Aço Inox Escovado" },
-          { label: "Estado", value: "Clássico de Coleção" }
-        ],
-        fotos: [
-          { src: "screenshots/DeLorean-1.png", legenda: "Foto 1" },
-          { src: "screenshots/DeLorean-2.png", legenda: "Foto 2" },
-          { src: "screenshots/DeLorean-3.png", legenda: "Foto 3" },
-          { src: "screenshots/DeLorean-4.png", legenda: "Foto 4" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "Ferrari F40",
-        preco: "$ 300.000",
-        descricao: "Supercarro italiano icônico, velocidade extrema nas pistas do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Vermelho" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/FerrariF40-1.png", legenda: "Foto 1" },
-          { src: "screenshots/FerrariF40-2.png", legenda: "Foto 2" },
-          { src: "screenshots/FerrariF40-3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "Honda NSX",
-        preco: "$ 290.000",
-        descricao: "Supercarro japonês de motor central, design aerodinâmico.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Branco" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/honda-nsx-1.png", legenda: "Foto 1" },
-          { src: "screenshots/honda-nsx-2.png", legenda: "Foto 2" },
-          { src: "screenshots/honda-nsx-3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "Lancia",
-        preco: "$ 230.000",
-        descricao: "Carro de rally italiano com tradição em competições.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Branco +  Estampa de Corrida" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/lancia-1.png", legenda: "Foto 1" },
-          { src: "screenshots/lancia-2.png", legenda: "Foto 2" },
-          { src: "screenshots/lancia-3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "Mustang",
-        preco: "$ 180.000",
-        descricao: "Muscle car americano, potência bruta e estilo icônico.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Verde com listras Brancas" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Mustang-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Mustang-2.png", legenda: "Foto 2" },
-          { src: "screenshots/Mustang-3.png", legenda: "Foto 3" },
-          { src: "screenshots/Mustang-4.png", legenda: "Foto 4" }
-        ]
-      },
-      {
-        categoria: "Esportivos",
-        nome: "Subaru",
-        preco: "$ 220.000",
-        descricao: "Tração integral japonesa, desempenho em rally e pistas.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Azul com estampa de rally" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/subaru-1.png", legenda: "Foto 1" },
-          { src: "screenshots/subaru-2.png", legenda: "Foto 2" },
-          { src: "screenshots/subaru-3.png", legenda: "Foto 3" },
-          { src: "screenshots/subaru-4.png", legenda: "Foto 4" }
-        ]
-      },
-
       // --- CARROS ---
       {
         categoria: "Carros",
@@ -1255,6 +1130,75 @@
         ]
       },
 
+      // --- VEÍCULOS REGULARES ---
+      {
+        categoria: "Veículos Regulares",
+        nome: "Caminhão",
+        preco: "$ 100.000",
+        descricao: "Caminhão robusto para transporte de cargas pelo mapa do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de largo ou marinho a Diesel." },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" },
+          { label: "Capacidade de Carga", value: "+100 toneladas" },
+          { label: "Tipo de Carga", value: "Cargas pesadas, volumosas e líquidas" }
+        ],
+        fotos: [
+          { src: "screenshots/Caminhao-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Caminhao-2.png", legenda: "Foto 2" }
+        ]
+      },
+      {
+        categoria: "Veículos Regulares",
+        nome: "Reboque",
+        preco: "$ 180.000",
+        descricao: "Reboque para transporte de veículos e cargas pesadas.",
+        specs: [
+          { label: "Motor", value: "Motor pequeno a Diesel" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Reboque-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Reboque-2.png", legenda: "Foto 2" }
+        ]
+      },
+      {
+        categoria: "Veículos Regulares",
+        nome: "Carro Simples",
+        preco: "$ 35.000",
+        descricao: "Veículo 4 lugares, comum para o dia a dia no servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Personalizável" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Regular-car-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Regular-car-2.png", legenda: "Foto 2" },
+          { src: "screenshots/Regular-car-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Veículos Regulares",
+        nome: "Trator",
+        preco: "$ 80.000",
+        descricao: "Trator agrícola para trabalho no campo do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Amarelo" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/trator-default-1.png", legenda: "Foto 1" },
+          { src: "screenshots/trator-default-2.png", legenda: "Foto 2" }
+        ]
+      },
+
       // --- MOTOS ---
       {
         categoria: "Motos",
@@ -1302,6 +1246,131 @@
         fotos: [
           { src: "screenshots/MotoCross-1.png", legenda: "Foto 1" },
           { src: "screenshots/MotoCross-2.png", legenda: "Foto 2" }
+        ]
+      },
+
+      // --- ESPORTIVOS ---
+      {
+        categoria: "Esportivos",
+        nome: "Ae86",
+        preco: "$ 200.000",
+        descricao: "Clássico japonês de tração traseira, lendário nas pistas de drift do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Cinza" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Ae86-1.png", legenda: "Foto 1" },
+          { src: "screenshots/ae86-2.png", legenda: "Foto 2" },
+          { src: "screenshots/Ae86-3.png", legenda: "Foto 3" },
+          { src: "screenshots/ae86-4.png", legenda: "Foto 4" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "DeLorean DMC-12",
+        preco: "$ 230.000",
+        descricao: "A lendária máquina do tempo de De Volta para o Futuro! Carroceria em aço escovado, portas asa de gaivota e capacitor de fluxo pronto para atingir 88 milhas por hora no servidor.",
+        specs: [
+          { label: "Motor", value: "V6 + Capacitor de Fluxo" },
+          { label: "Vel. Máx", value: "142 km/h (88 mph)" },
+          { label: "Cor", value: "Aço Inox Escovado" },
+          { label: "Estado", value: "Clássico de Coleção" }
+        ],
+        fotos: [
+          { src: "screenshots/DeLorean-1.png", legenda: "Foto 1" },
+          { src: "screenshots/DeLorean-2.png", legenda: "Foto 2" },
+          { src: "screenshots/DeLorean-3.png", legenda: "Foto 3" },
+          { src: "screenshots/DeLorean-4.png", legenda: "Foto 4" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Ferrari F40",
+        preco: "$ 300.000",
+        descricao: "Supercarro italiano icônico, velocidade extrema nas pistas do servidor.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Vermelho" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/FerrariF40-1.png", legenda: "Foto 1" },
+          { src: "screenshots/FerrariF40-2.png", legenda: "Foto 2" },
+          { src: "screenshots/FerrariF40-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Honda NSX",
+        preco: "$ 290.000",
+        descricao: "Supercarro japonês de motor central, design aerodinâmico.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Branco" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/honda-nsx-1.png", legenda: "Foto 1" },
+          { src: "screenshots/honda-nsx-2.png", legenda: "Foto 2" },
+          { src: "screenshots/honda-nsx-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Lancia",
+        preco: "$ 230.000",
+        descricao: "Carro de rally italiano com tradição em competições.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Branco +  Estampa de Corrida" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/lancia-1.png", legenda: "Foto 1" },
+          { src: "screenshots/lancia-2.png", legenda: "Foto 2" },
+          { src: "screenshots/lancia-3.png", legenda: "Foto 3" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Mustang",
+        preco: "$ 180.000",
+        descricao: "Muscle car americano, potência bruta e estilo icônico.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Verde com listras Brancas" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/Mustang-1.png", legenda: "Foto 1" },
+          { src: "screenshots/Mustang-2.png", legenda: "Foto 2" },
+          { src: "screenshots/Mustang-3.png", legenda: "Foto 3" },
+          { src: "screenshots/Mustang-4.png", legenda: "Foto 4" }
+        ]
+      },
+      {
+        categoria: "Esportivos",
+        nome: "Subaru",
+        preco: "$ 220.000",
+        descricao: "Tração integral japonesa, desempenho em rally e pistas.",
+        specs: [
+          { label: "Motor", value: "Motor de quatro cilindros em linha" },
+          { label: "Vel. Máx", value: "— km/h" },
+          { label: "Cor", value: "Azul com estampa de rally" },
+          { label: "Estado", value: "Novo" }
+        ],
+        fotos: [
+          { src: "screenshots/subaru-1.png", legenda: "Foto 1" },
+          { src: "screenshots/subaru-2.png", legenda: "Foto 2" },
+          { src: "screenshots/subaru-3.png", legenda: "Foto 3" },
+          { src: "screenshots/subaru-4.png", legenda: "Foto 4" }
         ]
       },
 
@@ -1371,75 +1440,6 @@
         fotos: [
           { src: "screenshots/helicoptero-1.png", legenda: "Foto 1" },
           { src: "screenshots/helicoptero-2.png", legenda: "Foto 2" }
-        ]
-      },
-
-      // --- VEÍCULOS REGULARES ---
-      {
-        categoria: "Veículos Regulares",
-        nome: "Caminhão",
-        preco: "$ 100.000",
-        descricao: "Caminhão robusto para transporte de cargas pelo mapa do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de largo ou marinho a Diesel." },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" },
-          { label: "Capacidade de Carga", value: "+100 toneladas" },
-          { label: "Tipo de Carga", value: "Cargas pesadas, volumosas e líquidas" }
-        ],
-        fotos: [
-          { src: "screenshots/Caminhao-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Caminhao-2.png", legenda: "Foto 2" }
-        ]
-      },
-      {
-        categoria: "Veículos Regulares",
-        nome: "Reboque",
-        preco: "$ 180.000",
-        descricao: "Reboque para transporte de veículos e cargas pesadas.",
-        specs: [
-          { label: "Motor", value: "Motor pequeno a Diesel" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Reboque-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Reboque-2.png", legenda: "Foto 2" }
-        ]
-      },
-      {
-        categoria: "Veículos Regulares",
-        nome: "Carro Simples",
-        preco: "$ 35.000",
-        descricao: "Veículo 4 lugares, comum para o dia a dia no servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Personalizável" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/Regular-car-1.png", legenda: "Foto 1" },
-          { src: "screenshots/Regular-car-2.png", legenda: "Foto 2" },
-          { src: "screenshots/Regular-car-3.png", legenda: "Foto 3" }
-        ]
-      },
-      {
-        categoria: "Veículos Regulares",
-        nome: "Trator",
-        preco: "$ 80.000",
-        descricao: "Trator agrícola para trabalho no campo do servidor.",
-        specs: [
-          { label: "Motor", value: "Motor de quatro cilindros em linha" },
-          { label: "Vel. Máx", value: "— km/h" },
-          { label: "Cor", value: "Amarelo" },
-          { label: "Estado", value: "Novo" }
-        ],
-        fotos: [
-          { src: "screenshots/trator-default-1.png", legenda: "Foto 1" },
-          { src: "screenshots/trator-default-2.png", legenda: "Foto 2" }
         ]
       }
     ];
